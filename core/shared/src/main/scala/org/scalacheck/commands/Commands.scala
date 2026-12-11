@@ -10,6 +10,7 @@
 package org.scalacheck.commands
 
 import org.scalacheck.*
+import org.scalacheck.ScalaVersionSpecific.*
 
 import scala.util.Failure
 import scala.util.Success
@@ -55,7 +56,7 @@ trait Commands {
    *  }
    *  }}}
    */
-  def canCreateNewSut(newState: State, initSuts: Traversable[State], runningSuts: Traversable[Sut]): Boolean
+  def canCreateNewSut(newState: State, initSuts: IterableCompat[State], runningSuts: IterableCompat[Sut]): Boolean
 
   /** Create a new [[Sut]] instance with an internal state that corresponds to the provided abstract state instance. The
    *  provided state is guaranteed to fulfill [[initialPreCondition]], and [[newSut]] will never be called if
